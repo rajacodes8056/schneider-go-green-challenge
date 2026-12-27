@@ -1,0 +1,17 @@
+* basic_circuit.cir - Week 1 baseline
+* Basic circuit program (SPICE netlist for Multisim / SPICE simulators)
+* 5 V voltage divider: R1 = R2 = 1 kOhm, so V(out) = 2.5 V
+* Circuit: V1 (5 V) -> R1 -> node out -> R2 -> ground
+
+V1 in 0 DC 5
+R1 in out 1k
+R2 out 0 1k
+
+* DC operating point analysis
+.op
+
+* Sweep the supply from 0 V to 5 V in 0.5 V steps
+.dc V1 0 5 0.5
+
+.print dc V(in) V(out) I(V1)
+.end
